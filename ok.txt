@@ -1,0 +1,184 @@
+<!DOCTYPE html><html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Roche Inversiones USA – Membresía mensual</title>
+  <meta name="description" content="Asesoría en acciones de la bolsa de Estados Unidos. Reportes semanales, alertas y educación financiera en español." />
+  <style>
+    :root{
+      --bg:#0b1020; --card:#121833; --text:#eef2ff; --muted:#b7c0ff; --accent:#6aa6ff; --accent2:#00d4a6; --warn:#ffd166;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,#0b1020 0%,#0e1430 100%);color:var(--text)}
+    .container{max-width:1080px;margin:0 auto;padding:28px}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#081225;font-weight:800}
+    h1,h2{margin:0 0 12px}
+    .hero{margin-top:28px;padding:28px;border:1px solid #1f2752;border-radius:20px;background:radial-gradient(1200px 400px at 50% -200px, rgba(106,166,255,.18), transparent 60%), var(--card);box-shadow:0 10px 28px rgba(0,0,0,.35)}
+    .hero h1{font-size:clamp(28px,4vw,40px)}
+    .hero p{color:var(--muted);font-size:18px;line-height:1.5}
+    .price{display:inline-block;margin:14px 0;padding:6px 12px;border-radius:999px;background:#0a1333;border:1px solid #243069;color:var(--warn);font-weight:700}
+    .cta-wrap{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+    .btn{appearance:none;border:none;cursor:pointer;border-radius:14px;padding:14px 18px;font-weight:700;font-size:16px;display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+    .btn-primary{background:linear-gradient(135deg,var(--accent),#478bff);color:#071024;box-shadow:0 6px 18px rgba(71,139,255,.35)}
+    .btn-secondary{background:#fffb;border:1px solid #dfe6ff;color:#0b1020}
+    .btn-outline{background:transparent;border:1px solid #2a366e;color:var(--text)}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+    .card{grid-column:span 12;background:var(--card);border:1px solid #1f2752;border-radius:16px;padding:18px}
+    @media(min-width:900px){.card{grid-column:span 6}}
+    .list{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+    .list li{display:flex;gap:10px;align-items:flex-start}
+    .badge{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:999px;background:linear-gradient(135deg,var(--accent2),#04c2da);color:#04121a;font-weight:900}
+    .muted{color:var(--muted)}
+    .footer{margin:36px 0;color:#98a2ff;font-size:14px}
+    .hr{height:1px;background:linear-gradient(90deg,transparent,#28346a,transparent);border:none;margin:26px 0}
+    .testi{font-style:italic;color:#e6ebff}
+    .pill{display:inline-block;padding:4px 10px;border:1px solid #2a366e;border-radius:999px;color:#c9d0ff;background:#0b1333}
+    .pay-logos{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .tiny{font-size:12px;color:#9fb0ff}
+    .big{font-size:18px}
+  </style>
+  <!-- PayPal SDK: reemplaza YOUR_PAYPAL_CLIENT_ID con tu client-id real -->
+  <script src="https://www.paypal.com/sdk/js?client-id=YOUR_PAYPAL_CLIENT_ID&components=buttons&vault=true&intent=subscription&locale=es_MX&currency=MXN"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="nav">
+      <div class="brand">
+        <div class="logo">R</div>
+        <div>
+          <strong>Roche Inversiones USA</strong><br>
+          <span class="tiny">Asesoría en acciones de EE. UU.</span>
+        </div>
+      </div>
+      <a class="btn btn-outline" href="#pagar">Suscribirme</a>
+    </header><main>
+  <section class="hero" aria-labelledby="heroTitle">
+    <h1 id="heroTitle">Aprende a invertir en la bolsa de EE. UU. con estrategias claras y en español</h1>
+    <p>Accede a reportes semanales, alertas exclusivas y educación financiera práctica para hacer crecer tu portafolio, con explicación simple y directa.</p>
+    <span class="price">$299 MXN / mes</span>
+    <div class="cta-wrap">
+      <!-- Principal: Stripe Payment Link (compatible con Google Pay/Apple Pay en dispositivos soportados) -->
+      <a class="btn btn-primary" href="STRIPE_PAYMENT_LINK_URL" id="cta-stripe">🔵 Suscribirme con tarjeta (Stripe)</a>
+      <!-- Secundario: PayPal Suscripción -->
+      <a class="btn btn-secondary" href="#paypal" onclick="document.getElementById('paypalSection').scrollIntoView({behavior:'smooth'});return false;">🟡 Suscribirme con PayPal</a>
+      <!-- Respaldo: SPEI/Oxxo -->
+      <a class="btn btn-outline" href="WHATSAPP_LINK" target="_blank" rel="noopener">⚪ Pagar por SPEI / Oxxo</a>
+    </div>
+    <p class="tiny" style="margin-top:10px">Con Stripe puedes pagar con tarjeta y, en dispositivos compatibles, con <strong>Google Pay</strong> o <strong>Apple Pay</strong>. La renovación es automática cada mes.</p>
+  </section>
+
+  <div class="hr"></div>
+
+  <section aria-labelledby="beneficios">
+    <h2 id="beneficios">Lo que obtienes</h2>
+    <div class="grid" role="list">
+      <article class="card" role="listitem">
+        <h3>Reportes + Alertas</h3>
+        <ul class="list">
+          <li><span class="badge">✓</span><span>Reportes semanales en texto y audio sobre acciones de EE. UU.</span></li>
+          <li><span class="badge">✓</span><span>Alertas de compra/venta cuando surjan oportunidades.</span></li>
+          <li><span class="badge">✓</span><span>Análisis técnico y fundamental explicado simple.</span></li>
+        </ul>
+      </article>
+      <article class="card" role="listitem">
+        <h3>Comunidad + Educación</h3>
+        <ul class="list">
+          <li><span class="badge">✓</span><span>Acceso a grupo privado (Telegram/Discord).</span></li>
+          <li><span class="badge">✓</span><span>Mini cursos, guías y plantillas accionables.</span></li>
+          <li><span class="badge">✓</span><span>Soporte por WhatsApp para dudas de pago.</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <section id="pagar" aria-labelledby="pagos">
+    <h2 id="pagos">Métodos de pago</h2>
+    <div class="card">
+      <h3>1) Suscripción automática – Tarjeta (Stripe)</h3>
+      <p class="muted">Recomendado. Cobro automático mensual. Compatible con tarjetas mexicanas y wallets (Google Pay/Apple Pay) si el dispositivo lo permite.</p>
+      <a class="btn btn-primary" href="STRIPE_PAYMENT_LINK_URL">🔵 Suscribirme con tarjeta (Stripe)</a>
+      <div class="pay-logos">
+        <span class="pill">VISA</span><span class="pill">Mastercard</span><span class="pill">AMEX</span><span class="pill">Google Pay*</span><span class="pill">Apple Pay*</span>
+      </div>
+      <p class="tiny">*Aparece automáticamente en dispositivos compatibles.</p>
+    </div>
+
+    <div id="paypalSection" class="card">
+      <h3>2) Suscripción automática – PayPal</h3>
+      <p class="muted">Cobro automático mensual desde tu cuenta PayPal o tarjeta asociada. Seguridad y familiaridad.</p>
+      <!-- Contenedor del botón de PayPal -->
+      <div id="paypal-button-container" style="margin-top:8px"></div>
+      <p class="tiny">Si el botón no aparece, <a href="#" onclick="alert('Configura tu client-id y plan_id de PayPal en el código.');return false;">revisa la configuración</a>.</p>
+    </div>
+
+    <div class="card">
+      <h3>3) Pago manual – Transferencia SPEI / Oxxo Pay</h3>
+      <p class="muted">Para quienes prefieren pagar manualmente cada mes. Acceso se activa al confirmar el pago.</p>
+      <a class="btn btn-outline" href="WHATSAPP_LINK" target="_blank" rel="noopener">Contactar por WhatsApp para datos de pago</a>
+      <p class="tiny">Precio manual sugerido: <strong>$350 MXN / mes</strong> (renovación manual).</p>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <section aria-labelledby="confianza">
+    <h2 id="confianza">Seguridad y confianza</h2>
+    <p class="big">Pagos procesados con <strong>Stripe</strong> y <strong>PayPal</strong>. Cancelación en cualquier momento. No almacenamos tus datos financieros.</p>
+    <p class="tiny">Contenido educativo. No constituye recomendación personalizada de inversión.</p>
+  </section>
+
+  <div class="hr"></div>
+
+  <section aria-labelledby="testimonios">
+    <h2 id="testimonios">Testimonios</h2>
+    <blockquote class="testi">“Gracias a Roche Inversiones USA entendí cómo invertir en Amazon y Google desde México.” – <strong>Carlos M. (Monterrey, 55)</strong></blockquote>
+    <blockquote class="testi">“Las alertas en audio son claras y rápidas.” – <strong>Ana R. (CDMX, 52)</strong></blockquote>
+  </section>
+
+  <div class="hr"></div>
+
+  <section aria-labelledby="cta-final">
+    <h2 id="cta-final">Empieza hoy</h2>
+    <div class="cta-wrap">
+      <a class="btn btn-primary" href="STRIPE_PAYMENT_LINK_URL">🔵 Suscribirme con tarjeta (Stripe)</a>
+      <a class="btn btn-secondary" href="#paypal" onclick="document.getElementById('paypalSection').scrollIntoView({behavior:'smooth'});return false;">🟡 Suscribirme con PayPal</a>
+      <a class="btn btn-outline" href="WHATSAPP_LINK" target="_blank" rel="noopener">⚪ Pagar por SPEI / Oxxo</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© <span id="y"></span> Roche Inversiones USA • Todos los derechos reservados</p>
+  </footer>
+</main>
+
+  </div>  <script>
+    // Año dinámico
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Inicializa el botón de suscripción de PayPal con tu PLAN ID
+    // 1) Crea un plan de suscripción en PayPal (Products & Plans) y copia el plan_id
+    // 2) Reemplaza 'YOUR_PAYPAL_PLAN_ID' abajo
+    if (window.paypal) {
+      try {
+        paypal.Buttons({
+          style: { layout: 'vertical', color: 'gold', shape: 'pill', label: 'subscribe' },
+          createSubscription: function (data, actions) {
+            return actions.subscription.create({
+              plan_id: 'YOUR_PAYPAL_PLAN_ID' // <-- Reemplaza con tu plan_id real (MXN)
+            });
+          },
+          onApprove: function (data, actions) {
+            // TODO: Aquí puedes redirigir a una página de "gracias" o activar acceso en tu backend
+            alert('¡Suscripción activada! ID: ' + data.subscriptionID);
+          }
+        }).render('#paypal-button-container');
+      } catch (e) {
+        console.warn('PayPal init error:', e);
+      }
+    }
+  </script></body>
+</html>
